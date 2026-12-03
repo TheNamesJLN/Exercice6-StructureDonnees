@@ -26,21 +26,19 @@ void multiensemble<TYPE>::iterator::avancer()
 
     // a completer
 
-    typename list<TYPE>::iterator it=m_case._M_node.end();
-    if (m_case==it) {
-        typename vector<list<TYPE>*>::iterator current = m_alv._M_current.end();
-        if (current==m_alv) {
-            return;
-        }
+    m_case++;
+    if (m_case==(*m_alv)->end()) {
+
 
             m_alv++;
-            m_case=m_alv._M_current.begin();
+            while (*m_alv==nullptr) {
+                m_alv++;
+            }
 
+        m_case=(*m_alv)->begin();
 
     }
-    else {
-        m_case++;
-    }
+
 
 }
 
@@ -49,17 +47,17 @@ void multiensemble<TYPE>::iterator::reculer()
 {
 
     // a completer
-    typename list<TYPE>::iterator it=m_case._M_node.begin();
-    if (m_case==it) {
-        typename vector<list<TYPE>*>::iterator current = m_alv._M_current.begin();
-        if (current==m_alv) {
-            return;
-        }
+    m_case--;
+    if (m_case==(*m_alv)->begin()) {
+
+
         m_alv--;
-        m_case=m_alv._M_current.end();
-    }
-    else {
-        m_case--;
+        while (*m_alv==nullptr) {
+            m_alv--;
+        }
+
+        m_case=(*m_alv)->end();
+
     }
 
 }
@@ -72,9 +70,24 @@ typename multiensemble<TYPE>::iterator
 multiensemble<TYPE>::ajoute(const TYPE& val)
 {
      // code a remplacer
-    
-    typename list<TYPE>::iterator p;
-    return p;
+    double facteur= static_cast<double>(m_taille+1)/(m_rep.size()-1);
+
+    //vérification du facteur
+    if (facteur>m_facteur_max) {
+            reHache(((m_rep.size()-1)*2));
+    }
+
+    size_t dispersion = disperseur(val) % (m_rep.size()-1);
+    if (m_rep[dispersion]==nullptr) {
+        m_rep[dispersion]=new list<TYPE>();
+    }
+    m_rep[dispersion]->push_back(val);
+    m_taille++;
+
+    auto p= m_rep[dispersion]->end();
+    p--;
+    auto it=m_rep.begin()+dispersion;
+    return iterator(it,p);
 }
 
 template <typename TYPE>
@@ -94,3 +107,4 @@ multiensemble<TYPE>::supprime(typename multiensemble<TYPE>::iterator e_iter)
 }
 
 #endif // !multiensembleImpl_h
+
