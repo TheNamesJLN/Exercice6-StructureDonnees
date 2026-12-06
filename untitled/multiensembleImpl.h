@@ -125,10 +125,10 @@ multiensemble<TYPE>::supprime(typename multiensemble<TYPE>::iterator e_iter)
 {
     // pas plein de conviciton pour celle la en toute honnêteté, mais je crois que c'est correct. On va voir avec les tests.
     iterator suivant(e_iter);
-    suivant++;
+    ++suivant;
 
-    *e_iter.m_alv->erase(e_iter.m_case);
-    if (*e_iter.m_alv->empty()) {
+    (*e_iter.m_alv)->erase(e_iter.m_case);
+    if ((*e_iter.m_alv)->empty()) {
         delete *e_iter.m_alv;
         *e_iter.m_alv = nullptr;
     }

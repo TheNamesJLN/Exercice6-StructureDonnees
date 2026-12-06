@@ -1,8 +1,8 @@
 [
 {
-  "directory": "C:/Users/dess7348/CLionProjects/untitled/cmake-build-debug",
-  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++20 -fdiagnostics-color=always -fmodules-ts -fmodule-mapper=CMakeFiles\\untitled.dir\\main.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\untitled.dir\\main.cpp.obj -c C:\\Users\\dess7348\\CLionProjects\\untitled\\main.cpp",
-  "file": "C:/Users/dess7348/CLionProjects/untitled/main.cpp",
-  "output": "C:/Users/dess7348/CLionProjects/untitled/cmake-build-debug/CMakeFiles/untitled.dir/main.cpp.obj"
+  "directory": "C:/Users/julie/Uni/IFT structure donnees/Exercice6-StructureDonnees/untitled/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.2\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++20 -fdiagnostics-color=always -fmodules-ts -fmodule-mapper=CMakeFiles\\untitled.dir\\main.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\untitled.dir\\main.cpp.obj -c \"C:\\Users\\julie\\Uni\\IFT structure donnees\\Exercice6-StructureDonnees\\untitled\\main.cpp\"",
+  "file": "C:/Users/julie/Uni/IFT structure donnees/Exercice6-StructureDonnees/untitled/main.cpp",
+  "output": "C:/Users/julie/Uni/IFT structure donnees/Exercice6-StructureDonnees/untitled/cmake-build-debug/CMakeFiles/untitled.dir/main.cpp.obj"
 }
 ]
