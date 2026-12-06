@@ -47,9 +47,7 @@ void multiensemble<TYPE>::iterator::reculer()
 {
 
     // a completer
-    m_case--;
     if (m_case==(*m_alv)->begin()) {
-
 
         m_alv--;
         while (*m_alv==nullptr) {
@@ -59,7 +57,7 @@ void multiensemble<TYPE>::iterator::reculer()
         m_case=(*m_alv)->end();
 
     }
-
+    m_case--;
 }
 
 /////////////////////////////////////////////////////////////////////
@@ -110,7 +108,7 @@ size_t multiensemble<TYPE>::retire(const TYPE& val)
     m_taille -= nbRetires;
 
     size_t nbAlv = m_rep.size() - 1;
-    if (nbAlv > 1 && m_taille / nbAlv < m_facteur_min) {
+    if (nbAlv > 1 && static_cast<double>(m_taille) / nbAlv < m_facteur_min) {
         // reste à voir si on doit cast le m_taille en double, penserais pas mais on verra avec les tests.
         reHache((nbAlv - 1) / 2);
         // fonctionne parce que le ctor prends la plus petite puissance de 2 supérieure à la valeur donnée

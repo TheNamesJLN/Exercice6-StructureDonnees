@@ -229,6 +229,7 @@ void test_iteration_arriere_visite_tout()
     for (int i = 0; i < 100; ++i)
     {
         ms.ajoute(i);
+        //printf("%d a ete ajoute avec succes\n", i);
         attendu.push_back(i);
     }
     auto v = versVecteurInverse(ms);
