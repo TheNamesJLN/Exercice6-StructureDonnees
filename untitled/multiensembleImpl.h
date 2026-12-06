@@ -123,8 +123,19 @@ template <typename TYPE>
 typename multiensemble<TYPE>::iterator
 multiensemble<TYPE>::supprime(typename multiensemble<TYPE>::iterator e_iter)
 {
-    // code a remplacer
-     return e_iter;
+    // pas plein de conviciton pour celle la en toute honnêteté, mais je crois que c'est correct. On va voir avec les tests.
+    cible = *e_iter.m_alv;
+    iterator suivant(e_iter);
+    suivant++;
+
+    cible->erase(e_iter.m_case);
+    if (cible->empty()) {
+        delete cible;
+        cible = nullptr;
+    }
+    m_taille--;
+
+     return suivant;
 }
 
 #endif // !multiensembleImpl_h
