@@ -94,8 +94,29 @@ template <typename TYPE>
 size_t multiensemble<TYPE>::retire(const TYPE& val)
 {
     // code a remplacer
+    size_t noAlv = disperseur(val) % (m_rep.size()-1);
+    if (m_rep[noAlv]==nullptr) {
+        return 0;
+    }
 
-    return 0;
+    size_t avant = m_rep[noAlv]->size();
+    m_rep[noAlv]->remove(val);
+    size_t nbRetires = avant - m_rep[noAlv]->size();
+
+    if (m_rep[noAlv]->empty()) {
+        delete m_rep[noAlv];
+        m_rep[noAlv]=nullptr;
+    }
+    m_taille -= nbRetires;
+
+    size_t nbAlv = m_rep.size() - 1;
+    if (nbAlv > 1 && m_taille / nbAlv < m_facteur_min) {
+        // reste à voir si on doit cast le m_taille en double, penserais pas mais on verra avec les tests.
+        reHache((nbAlv - 1) / 2);
+        // fonctionne parce que le ctor prends la plus petite puissance de 2 supérieure à la valeur donnée
+    }
+
+    return nbRetires;
 }
 
 template <typename TYPE>
